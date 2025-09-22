@@ -1,0 +1,73 @@
+class Solution {
+public:
+    void AddLeadingZeros(string& Binray, short Number) {
+        while (Number > 0) {
+            Binray.insert(0, "0");
+            Number--;
+        }
+    }
+
+    string ReversString(string Binary) {
+        string Copay = "";
+        for (short i = Binary.length() - 1; i >= 0; i--) {
+            Copay += Binary[i];
+        }
+        return Copay;
+    }
+
+    string addBinary(string a, string b) {
+        // Get leading zeros
+        (a.length() > b.length()) ? 
+            AddLeadingZeros(b, a.length() - b.length()) : 
+            AddLeadingZeros(a, b.length() - a.length());
+
+        // Get Sum
+        bool CarryOut = false;
+        string TwoDigits = "";
+        string Sum = "";
+
+        for (short i = a.length() - 1; i >= 0; i--) {
+            TwoDigits.push_back(a[i]);
+            TwoDigits.push_back(b[i]);
+
+            if (CarryOut) {
+                switch (stoi(TwoDigits)) {
+                case 1:
+                    Sum += '0';
+                    break;
+                case 10:
+                    Sum += '0';
+                    break;
+                case 11:
+                    Sum += '1';
+                    break;
+                default:
+                    Sum += '1';
+                    CarryOut = false;
+                }
+            }
+            else {
+                switch (stoi(TwoDigits)) {
+                case 1:
+                    Sum += '1';
+                    break;
+                case 10:
+                    Sum += '1';
+                    break;
+                case 11:
+                    Sum += '0';
+                    CarryOut = true;
+                    break;
+                default:
+                    Sum += '0';
+                }
+            }
+            TwoDigits = "";
+        }
+
+        if (CarryOut)
+            Sum += '1';
+
+        return ReversString(Sum);
+    }
+};
