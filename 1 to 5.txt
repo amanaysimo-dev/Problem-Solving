@@ -1,0 +1,6 @@
+short i = -1;
+while (i >=-5)
+{
+    cout << (-1 * i) << endl;
+    i -= 1;
+}
